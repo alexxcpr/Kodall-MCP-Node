@@ -1,0 +1,28 @@
+{
+  "name": "kodall-mcp-node",
+  "version": "1.0.0",
+  "description": "MCP Server for Kodall instances",
+  "license": "ISC",
+  "author": "Alex Stanciulescu",
+  "type": "module",
+  "bin": {
+    "kodall-mcp": "./build/index.js"
+  },
+  "files": [
+    "build"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "main": "index.ts",
+  "dependencies": {
+    "@kodall/kodall-client": "^0.1.24",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
