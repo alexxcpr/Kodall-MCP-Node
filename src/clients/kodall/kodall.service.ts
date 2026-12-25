@@ -32,20 +32,19 @@ export class KodallService {
       body: payload,
     });
   }
+  
+  async getRecord(entityName: string, key: number): Promise<unknown> {
+    return this.client.request<unknown>(`/rest/entity/${entityName}/${key}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+  }
 
   async createRecord(entityName: string, payload: string): Promise<unknown> {
     return this.client.request<unknown>(`/rest/entity/${entityName}`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: payload,
-    });
-  }
-
-  async getRecord(entityName: string, key: number, payload: string): Promise<unknown> {
-    return this.client.request<unknown>(`/rest/entity/${entityName}/${key}`, {
-      method: "GET",
       headers: {
         "Content-Type": "application/json",
       },

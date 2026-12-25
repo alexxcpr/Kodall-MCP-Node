@@ -3,6 +3,7 @@ import { KodallService } from "../clients/kodall/kodall.service.js";
 import { registerKodallFetchTool } from "./kodall-fetch.tool.js";
 import { registerKodallFetchMetadataTool } from "./kodall-fetch-metadata.tool.js";
 import { registerKodallCallWorkflowTool } from "./kodall-call-workflow.tool.js";
+import { registerKodallGetRecordTool } from "./kodall-get-record.tool.js";
 
 export interface ServerDeps {
     kodallService: KodallService;
@@ -12,4 +13,5 @@ export function registerAllTools(server: McpServer, deps: ServerDeps){
     registerKodallFetchTool(server, deps.kodallService);
     registerKodallFetchMetadataTool(server, deps.kodallService);
     registerKodallCallWorkflowTool(server, deps.kodallService);
+    registerKodallGetRecordTool(server, deps.kodallService)
 }
