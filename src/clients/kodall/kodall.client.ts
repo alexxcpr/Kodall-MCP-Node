@@ -32,7 +32,7 @@ export class KodallClient {
     : await res.text();
 
     if (typeof data === "object" && data !== null && (isProblem(data) || isValidation(data))) {
-        throw new KodallApiError("Kodall API error", res.status, data);
+        throw new KodallApiError(`Kodall API error: "${data.detail}" //// `, res.status, data);
     }
 
     if (!res.ok) {

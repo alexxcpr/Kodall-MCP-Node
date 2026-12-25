@@ -23,7 +23,7 @@ export class KodallService {
     });
   }
 
-  async callWorkflow(wfName: string, wfMethod: string, payload: string): Promise<unknown> {
+  async callWorkflow(wfName: string, wfMethod: string, payload: string|null): Promise<unknown> {
     return this.client.request<unknown>(`/rest/workflow/${wfName}/${wfMethod}`, {
       method: "POST",
       headers: {
