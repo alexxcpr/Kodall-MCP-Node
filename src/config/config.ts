@@ -1,6 +1,8 @@
 import { loadEnvFile } from "node:process";
+import path from 'node:path';
 
-loadEnvFile();
+const envPath = path.resolve(import.meta.dirname, '..', '..', '.env');
+loadEnvFile(envPath);
 
 interface Config {
     dmApiBase: string;
